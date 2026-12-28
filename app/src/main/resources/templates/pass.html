@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Guest pass', '', ~{::main})}">
+<main>
+<section class="wrap narrow"><div class="pass"><p class="pass-top"><strong>Saltmere Marina</strong><span th:text="${pass.ref}"></span></p><h1 th:text="${pass.guest}"></h1><p>Valid on <strong th:text="${#dates.format(pass.valid_on,'EEEE d MMMM yyyy')}"></strong></p><p class="code" aria-label="Gate code" th:text="${pass.gate_code}"></p><p class="quiet">Type this code at the pontoon gate.</p>
+<dl><dt>Visiting</dt><dd th:text="${pass.first_name + ' ' + pass.last_name + (pass.boat != null ? ', ' + pass.boat : '')}"></dd><dt>Call your host</dt><dd th:text="${pass.phone}"></dd><th:block th:if="${pass.vehicle != ''}"><dt>Vehicle</dt><dd th:text="${pass.vehicle}"></dd></th:block><th:block th:if="${pass.note != ''}"><dt>Note</dt><dd th:text="${pass.note}"></dd></th:block></dl></div></section>
+</main>
+</html>

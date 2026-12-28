@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('My boat', 'my', ~{::main})}">
+<main>
+<h1>My boat</h1>
+<p th:if="${boat}">Insurance <span class="tag" th:classappend="${boat.insurance}" th:text="${boat.insurance}"></span> Tariff <span class="tag" th:text="${boat.tariff}"></span> <span class="quiet">The harbour office sets both of these.</span></p>
+<form method="post" action="/my/boat" class="stack card"><input type="hidden" name="form_token" th:value="${formToken}"><label>Boat name<input name="name" required maxlength="40" th:value="${boat?.name}"></label><label>Type<select name="kind"><option th:each="k : ${kinds}" th:text="${k}" th:selected="${boat != null and k == boat.kind}"></option></select></label><div class="three"><label>Length (m)<input type="number" step="0.1" min="1" max="30" name="length_m" required th:value="${boat?.length_m}"></label><label>Beam (m)<input type="number" step="0.1" min="0.5" max="10" name="beam_m" required th:value="${boat?.beam_m}"></label><label>Draught (m)<input type="number" step="0.1" min="0.1" max="5" name="draught_m" required th:value="${boat?.draught_m}"></label></div><label>Sail number<input name="sail_no" maxlength="20" th:value="${boat?.sail_no}"></label><button class="btn" type="submit">Save boat</button></form>
+<div class="cards"><section class="card" th:if="${boat}"><h2>Berth label</h2><p>Print a name label for your berth post.</p><a href="/my/boat/label">Preview label</a></section>
+<section class="card"><h2>Boat file</h2><p>Take your boat record to another harbour, or bring one here. <a href="/guides/moving-your-boat-record">How it works</a></p><p th:if="${boat}"><a href="/my/boat/export">Save boat file</a></p><form method="post" action="/my/boat/import" enctype="multipart/form-data" class="stack"><input type="hidden" name="form_token" th:value="${formToken}"><label>Boat file<input type="file" name="file" accept=".json" required></label><button class="btn line" type="submit">Load boat file</button></form></section></div>
+</main>
+</html>

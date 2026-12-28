@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Messages', 'my', ~{::main})}">
+<main>
+<h1>Messages</h1><p th:if="${#lists.isEmpty(messages)}">You have no messages.</p>
+<form method="post" action="/my/messages/read" id="mark" th:unless="${#lists.isEmpty(messages)}"><input type="hidden" name="form_token" th:value="${formToken}"><input type="hidden" name="ids" value=""><p class="actions"><button class="btn small line" type="button" data-all>Select all</button><button class="btn small" type="submit">Mark as read</button></p>
+<ul class="mail"><li th:each="m : ${messages}" th:classappend="${m.is_read == 0} ? 'new'"><input type="checkbox" th:value="${m.id}" th:attr="aria-label=${'Select ' + m.subject}"><details><summary><strong th:text="${m.subject}"></strong><span class="quiet" th:text="${#dates.format(m.created_at,'d MMM')}"></span></summary><p class="pre" th:text="${m.body}"></p></details></li></ul></form>
+</main>
+</html>

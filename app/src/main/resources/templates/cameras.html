@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Cameras', '', ~{::main})}">
+<main>
+<section class="wrap intro"><h1>Harbour cameras</h1><p>Still pictures from around the quay. They refresh each time you load the page.</p></section>
+<section class="wrap cams"><figure th:each="c : ${cameras}"><div class="cam"><img th:src="@{/cameras/frame(source=${c.source})}" th:alt="${'View from ' + c.name}"><p class="off">This camera is offline. Our engineer is on the way.</p></div><figcaption><strong th:text="${c.name}"></strong><span th:text="${c.about}"></span></figcaption></figure></section>
+</main>
+</html>

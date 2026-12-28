@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Berth label', 'my', ~{::main})}">
+<main>
+<h1>Berth label</h1><p>The label printer fits 24 characters on a line and wraps longer names.</p>
+<div class="label"><span>Saltmere Marina</span><pre th:text="${label}"></pre><span th:text="${me.member_no}"></span></div>
+<p class="actions"><button class="btn" type="button" data-print>Print label</button><a class="btn line" href="/my/boat">Change boat name</a></p>
+</main>
+</html>

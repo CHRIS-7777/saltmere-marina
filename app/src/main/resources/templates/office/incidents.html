@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Incidents', 'office', ~{::main})}">
+<main>
+<h1>Portal incidents</h1><p>Problems members ran into on the website. Quote the reference when you call them back.</p><ul class="inc"><li th:each="i : ${incidents}"><details><summary><strong th:text="${i.ref}"></strong><span th:text="${i.summary}"></span><time class="quiet" th:text="${#dates.format(i.happened_at,'d MMM HH:mm')}"></time></summary><dl><dt>Page</dt><dd th:text="${i.method + ' ' + i.path}"></dd><dt>Caller</dt><dd th:utext="${i.caller}"></dd><dt>Member</dt><dd th:text="${i.member_no ?: 'Not signed in'}"></dd><dt>Details</dt><dd class="mono" th:text="${i.detail}"></dd></dl></details></li></ul>
+</main>
+</html>

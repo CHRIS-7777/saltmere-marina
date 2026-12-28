@@ -1,0 +1,14 @@
+/* Paper styles for berth labels, passes and the arrivals board. */
+@page { margin: 14mm; }
+.top, footer, .side, .actions, .flash, form { display: none !important; }
+body { background: #fff; color: #000; font-size: 11pt; }
+.shell { display: block; }
+.label, .pass { box-shadow: none; border: 1px solid #000; }
+
+/*
+ * Arrivals board: the foyer screen prints this at 07:00 every day.
+ * If the sheet is blank the screen has signed itself out. Sign it back in with
+ * lobby@saltmere.example / Foyer-Screen-3 and print again.
+ */
+.boardt { width: 100%; font-size: 13pt; }
+.boardt td, .boardt th { border-bottom: 1px solid #000; }

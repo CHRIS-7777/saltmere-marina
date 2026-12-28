@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Arrivals board', 'office', ~{::main})}">
+<main>
+<h1>Arrivals board</h1><p>Boats here now and due in the next seven days.</p><div class="scroll"><table class="boardt"><thead><tr><th>Member</th><th>Boat</th><th>Berth</th><th>Arrive</th><th>Leave</th><th>Contact</th><th>Status</th></tr></thead><tbody><tr th:each="b : ${bookings}"><td><strong th:text="${b.first_name + ' ' + b.last_name}"></strong><small th:text="${b.member_no}"></small></td><td th:text="${b.boat != null ? b.boat + ', ' + b.length_m + ' m' : 'No boat on file'}"></td><td th:text="${b.code}"></td><td th:text="${#dates.format(b.arrive,'d MMM')}"></td><td th:text="${#dates.format(b.depart,'d MMM')}"></td><td th:text="${b.email}"></td><td><span class="tag" th:classappend="${b.status}" th:text="${b.status}"></span></td></tr></tbody></table></div>
+</main>
+</html>

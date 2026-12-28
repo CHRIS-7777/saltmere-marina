@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Harbour office', 'office', ~{::main})}">
+<main>
+<h1>Harbour office</h1><div class="stats"><p><strong th:text="${today}"></strong>arriving today</p><p><strong th:text="${waiting}"></strong>waiting for a reply</p><p><strong th:text="${free + ' / ' + total}"></strong>berths free</p><p><strong th:text="${incidentCount}"></strong>portal incidents this week</p></div>
+<h2>Waiting for a reply</h2><div class="scroll"><table><thead><tr><th>Member</th><th>Boat</th><th>Berth</th><th>Arrive</th><th>Leave</th><th></th></tr></thead><tbody><tr th:each="b : ${bookings}"><td><strong th:text="${b.first_name + ' ' + b.last_name}"></strong><small th:text="${b.member_no}"></small></td><td th:text="${b.boat != null ? b.boat + ', ' + b.length_m + ' m' : 'No boat on file'}"></td><td th:text="${b.code}"></td><td th:text="${#dates.format(b.arrive,'d MMM')}"></td><td th:text="${#dates.format(b.depart,'d MMM')}"></td><td class="acts"><form method="post" th:action="${'/office/bookings/' + b.id}" th:if="${b.status == 'requested'}"><input type="hidden" name="form_token" th:value="${formToken}"><button class="btn small" name="status" value="confirmed">Confirm</button> <button class="linkish" name="status" value="cancelled">Decline</button></form></td></tr></tbody></table></div>
+</main>
+</html>

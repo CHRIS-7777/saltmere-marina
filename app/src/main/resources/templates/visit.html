@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Contact', '', ~{::main})}">
+<main>
+<section class="wrap split"><div><h1>Contact the harbour office</h1><p>We reply within one working day. If you are on the water, call VHF channel 80 instead.</p>
+<form method="post" action="/visit" class="stack"><input type="hidden" name="form_token" th:value="${formToken}"><label>Your name<input name="name" required maxlength="80" autocomplete="name"></label><label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label><label>What is it about?<select name="topic"><option>Annual berth</option><option>Visiting berth</option><option>Slipway</option><option>Boatyard</option><option>Something else</option></select></label><label>Message<textarea name="message" rows="6" required maxlength="2000"></textarea></label><button class="btn" type="submit">Send message</button></form></div>
+<aside class="note"><h2>Find us</h2><p>North Quay is a ten-minute walk from Saltmere station. The car park barrier opens for guests with a pass.</p><img src="/media/site/harbour.svg" alt="The harbour from the quay"></aside></section>
+</main>
+</html>

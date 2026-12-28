@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Bookings', 'office', ~{::main})}">
+<main>
+<h1>Bookings</h1><div class="scroll"><table><thead><tr><th>Ref</th><th>Member</th><th>Boat</th><th>Berth</th><th>Arrive</th><th>Leave</th><th>Status</th><th>Note</th><th></th></tr></thead><tbody><tr th:each="b : ${bookings}"><td th:text="${b.ref}"></td><td><strong th:text="${b.first_name + ' ' + b.last_name}"></strong><small th:text="${b.member_no}"></small></td><td th:text="${b.boat != null ? b.boat + ', ' + b.length_m + ' m' : 'No boat on file'}"></td><td th:text="${b.code}"></td><td th:text="${#dates.format(b.arrive,'d MMM')}"></td><td th:text="${#dates.format(b.depart,'d MMM')}"></td><td><span class="tag" th:classappend="${b.status}" th:text="${b.status}"></span></td><td th:text="${b.note}"></td><td class="acts"><form method="post" th:action="${'/office/bookings/' + b.id}" th:if="${b.status == 'requested'}"><input type="hidden" name="form_token" th:value="${formToken}"><button class="btn small" name="status" value="confirmed">Confirm</button> <button class="linkish" name="status" value="cancelled">Decline</button></form></td></tr></tbody></table></div>
+</main>
+</html>

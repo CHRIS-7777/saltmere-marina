@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Sign in', '', ~{::main})}">
+<main>
+<section class="wrap narrow"><h1>Sign in</h1><p>For berth holders, crew and harbour office staff.</p><p class="flash bad" th:if="${problem}" th:text="${problem}" role="alert"></p><form method="post" action="/login" class="stack"><input type="hidden" name="form_token" th:value="${formToken}"><input type="hidden" name="next" th:value="${next}"><label>Email<input name="email" type="email" required maxlength="120" autocomplete="username" th:value="${email}"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="btn" type="submit">Sign in</button></form><p><a href="/recover">Forgotten your password?</a></p><p>New here? <a href="/register">Create an account</a></p></section>
+</main>
+</html>

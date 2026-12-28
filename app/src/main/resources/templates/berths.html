@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Berths', '', ~{::main})}">
+<main>
+<section class="wrap intro"><h1>Berths</h1><p>Tell us the size of your boat and we will show the berths that fit. Prices are per night and include water.</p></section>
+<section class="wrap finder">
+  <form id="finder" class="inline"><label>Length (m)<input type="number" id="length" min="1" max="30" step="0.1" value="9"></label><label>Beam (m)<input type="number" id="beam" min="1" max="10" step="0.1" value="3"></label><button class="btn" type="submit">Show berths that fit</button><p id="found" class="quiet" aria-live="polite"></p></form>
+  <div class="plan">
+    <div class="pontoon" th:each="p : ${plan}">
+      <div class="p-head"><strong th:text="${'Pontoon ' + p.key}"></strong><span th:text="${#numbers.formatDecimal(p.value[0].length_m,1,0) + ' m, ' + p.value[0].power + ', £' + p.value[0].nightly}"></span></div>
+      <div class="slots"><th:block th:each="b : ${p.value}"><a class="slot" th:if="${b.occupied == 0 or b.occupied == false}" th:attr="data-code=${b.code}" th:href="@{/my/bookings(berth=${b.code})}" th:text="${b.code}"></a><span class="slot taken" th:unless="${b.occupied == 0 or b.occupied == false}" th:text="${b.code}" title="Occupied"></span></th:block></div>
+    </div>
+    <p class="key"><span class="slot">A00</span> Free <span class="slot fit">A00</span> Fits your boat <span class="slot taken">A00</span> Occupied</p>
+  </div>
+</section>
+<section class="wrap share" th:unless="${embed}"><h2>Show our berths on your website</h2><p>Sailing clubs and partner harbours are welcome to include the pontoon plan. Paste this into your page:</p><pre><code>&lt;iframe src="http://portal.saltmere.example/berths?embed=1" width="100%" height="640"&gt;&lt;/iframe&gt;</code></pre></section>
+</main>
+</html>

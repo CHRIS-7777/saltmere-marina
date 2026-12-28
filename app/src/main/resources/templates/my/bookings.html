@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Bookings', 'my', ~{::main})}">
+<main>
+<h1>Bookings</h1>
+<section class="card"><h2>Book a berth</h2><p th:if="${boat}" th:text="${boat.name + ' is ' + boat.length_m + ' m long. ' + (boat.tariff == 'resident' ? 'You pay the resident rate, 25% less than the listed price.' : 'You pay the visitor rate.')}"></p><p th:unless="${boat}">Please <a href="/my/boat">add your boat</a> first.</p>
+<form method="post" action="/my/bookings" class="stack"><input type="hidden" name="form_token" th:value="${formToken}"><label>Berth<select name="berth"><option th:each="b : ${berths}" th:value="${b.code}" th:selected="${b.code == berth}" th:text="${b.code + ', ' + b.length_m + ' m, £' + b.nightly + ' a night'}"></option></select></label><div class="two"><label>Arrive<input type="date" name="arrive" required th:min="${today}"></label><label>Leave<input type="date" name="depart" required th:min="${today}"></label></div><label>Note for the office<input name="note" maxlength="300"></label><button class="btn" type="submit">Request berth</button></form></section>
+<h2>Your bookings</h2><div class="scroll"><table><thead><tr><th>Reference</th><th>Berth</th><th>Arrive</th><th>Leave</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody><tr th:each="b : ${bookings}"><td th:text="${b.ref}"></td><td th:text="${b.code}"></td><td th:text="${#dates.format(b.arrive,'d MMM yyyy')}"></td><td th:text="${#dates.format(b.depart,'d MMM yyyy')}"></td><td th:text="${'£' + b.total}"></td><td><span class="tag" th:classappend="${b.status}" th:text="${b.status}"></span></td><td><form method="post" th:if="${b.status == 'requested' or b.status == 'confirmed'}" th:action="${'/my/bookings/' + b.id + '/cancel'}"><input type="hidden" name="form_token" th:value="${formToken}"><button class="linkish" type="submit">Cancel</button></form></td></tr></tbody></table></div>
+</main>
+</html>

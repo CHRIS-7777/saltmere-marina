@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Guides', '', ~{::main})}">
+<main>
+<section class="wrap intro"><h1>Guides</h1><p>Short answers to the questions we hear most on the radio.</p></section>
+<section class="wrap"><ul class="rows guides"><li th:each="g : ${guides}"><div><a th:href="${'/guides/' + g.slug}"><strong th:text="${g.title}"></strong></a><p th:text="${g.intro}"></p></div></li></ul></section>
+</main>
+</html>

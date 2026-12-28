@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Enquiries', 'office', ~{::main})}">
+<main>
+<h1>Enquiries</h1><ul class="rows"><li th:each="q : ${enquiries}"><div><strong th:text="${q.topic + ', from ' + q.name}"></strong><p th:text="${q.message}"></p><p class="quiet" th:text="${q.email}"></p></div><span class="tag" th:if="${q.handled == 1}">Closed</span><form method="post" th:if="${q.handled == 0}" th:action="${'/office/enquiries/' + q.id}"><input type="hidden" name="form_token" th:value="${formToken}"><button class="btn small line" type="submit">Close</button></form></li></ul>
+</main>
+</html>

@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Choose a new password', '', ~{::main})}">
+<main>
+<section class="wrap narrow"><h1>Choose a new password</h1><p>For <strong th:text="${recoverEmail}"></strong>.</p><p class="flash bad" th:if="${problem}" th:text="${problem}" role="alert"></p><form method="post" action="/recover/new" class="stack"><input type="hidden" name="form_token" th:value="${formToken}"><label>New password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label><button class="btn" type="submit">Save password</button></form></section>
+</main>
+</html>

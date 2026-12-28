@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('My account', 'my', ~{::main})}">
+<main>
+<h1 th:text="${'Hello, ' + me.first_name}"></h1>
+<div class="cards"><section class="card"><h2>My boat</h2><th:block th:if="${boat}"><p class="big" th:text="${boat.name}"></p><p th:text="${boat.kind + ', ' + boat.length_m + ' m'}"></p><p>Insurance <span class="tag" th:classappend="${boat.insurance}" th:text="${boat.insurance}"></span></p></th:block><p th:unless="${boat}">Add your boat so we can find a berth that fits.</p><a href="/my/boat">Boat details</a></section>
+<section class="card"><h2>Guest passes</h2><p class="big" th:text="${passes}"></p><p>passes for today and later</p><a href="/my/passes">Create a pass</a></section></div>
+<div class="head"><h2>Bookings</h2><a href="/my/bookings">Book a berth</a></div>
+<p th:if="${#lists.isEmpty(bookings)}">You have no bookings yet.</p>
+<ul class="rows"><li th:each="b : ${bookings}"><time th:text="${#dates.format(b.arrive,'d MMM')}"></time><div><strong th:text="${'Berth ' + b.code}"></strong><p th:text="${b.ref + ', until ' + #dates.format(b.depart,'d MMMM')}"></p></div><span class="tag" th:classappend="${b.status}" th:text="${b.status}"></span></li></ul>
+<div class="head"><h2>Latest messages</h2><a href="/my/messages">All messages</a></div>
+<ul class="rows"><li th:each="m : ${messages}"><div><strong th:text="${m.subject}"></strong><p th:text="${#strings.abbreviate(m.body, 110)}"></p></div><span class="tag" th:if="${m.is_read == 0}">New</span></li></ul>
+</main>
+</html>

@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(${title}, '', ~{::main})}">
+<main>
+<article class="wrap prose"><p><a href="/guides">All guides</a></p><div id="guide"></div><textarea id="guide-source" hidden th:text="${markdown}"></textarea></article>
+<script src="/assets/marked.min.js"></script>
+</main>
+</html>

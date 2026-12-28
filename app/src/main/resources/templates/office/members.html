@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Members', 'office', ~{::main})}">
+<main>
+<h1>Members</h1><div class="scroll"><table><thead><tr><th>Member</th><th>Contact</th><th>Role</th><th>Boat</th><th>Insurance</th><th>Status</th><th></th></tr></thead><tbody><tr th:each="m : ${members}"><td><strong th:text="${m.first_name + ' ' + m.last_name}"></strong><small th:text="${m.member_no}"></small></td><td><span th:text="${m.email}"></span><small th:text="${m.phone}"></small></td><td th:text="${m.role}"></td><td th:text="${m.boat ?: ''}"></td><td><span class="tag" th:if="${m.insurance}" th:classappend="${m.insurance}" th:text="${m.insurance}"></span></td><td th:text="${m.status}"></td><td class="acts"><form method="post" th:action="${'/office/members/' + m.id}" th:unless="${m.role == 'master'}"><input type="hidden" name="form_token" th:value="${formToken}"><button class="linkish" name="action" value="verify" th:if="${m.insurance != null and m.insurance != 'verified'}">Verify insurance</button> <button class="linkish" name="action" th:value="${m.status == 'active' ? 'suspend' : 'restore'}" th:text="${m.status == 'active' ? 'Suspend' : 'Restore'}"></button></form></td></tr></tbody></table></div>
+</main>
+</html>

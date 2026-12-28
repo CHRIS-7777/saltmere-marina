@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Reset your password', '', ~{::main})}">
+<main>
+<section class="wrap narrow"><h1>Reset your password</h1><p>Enter the email address on your account. We'll send a six-digit code to your portal messages, which you can read on any device where you are still signed in.</p><p class="flash bad" th:if="${problem}" th:text="${problem}" role="alert"></p><form method="post" action="/recover" class="stack"><input type="hidden" name="form_token" th:value="${formToken}"><label>Email<input name="email" type="email" required maxlength="120"></label><button class="btn" type="submit">Send code</button></form><p class="quiet">Not signed in anywhere? Call the harbour office on 01632 960 100.</p></section>
+</main>
+</html>

@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Profile', 'my', ~{::main})}">
+<main>
+<h1>Profile</h1><form method="post" action="/my/profile" class="stack card"><input type="hidden" name="form_token" th:value="${formToken}"><div class="two"><label>First name<input name="first_name" required maxlength="60" th:value="${me.first_name}"></label><label>Last name<input name="last_name" required maxlength="60" th:value="${me.last_name}"></label></div><label>Email<input name="email" type="email" required maxlength="120" th:value="${me.email}"></label><div class="two"><label>Phone<input name="phone" maxlength="30" th:value="${me.phone}"></label><label>Home town<input name="town" maxlength="60" th:value="${me.town}"></label></div><button class="btn" type="submit">Save details</button></form>
+<form method="post" action="/my/profile/password" class="stack card"><input type="hidden" name="form_token" th:value="${formToken}"><h2>Change password</h2><label>Current password<input type="password" name="current" required autocomplete="current-password"></label><label>New password<input type="password" name="password" required minlength="8" autocomplete="new-password"></label><button class="btn" type="submit">Change password</button></form>
+</main>
+</html>

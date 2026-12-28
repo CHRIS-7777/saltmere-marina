@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, section, body)">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${title + ' | Saltmere Marina'}">Saltmere Marina</title>
+<link rel="icon" href="/media/burgees/saltmere.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/print.css" media="print">
+</head>
+<body th:classappend="${embed} ? 'embedded'">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top" th:unless="${embed}">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/media/burgees/saltmere.svg" alt="" width="42" height="28"><span>Saltmere Marina</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/berths" th:classappend="${path == '/berths'} ? 'on'">Berths</a>
+      <a href="/tides" th:classappend="${path == '/tides'} ? 'on'">Tides</a>
+      <a href="/cameras" th:classappend="${path == '/cameras'} ? 'on'">Cameras</a>
+      <a href="/events" th:classappend="${path == '/events'} ? 'on'">Events</a>
+      <a href="/guides" th:classappend="${path != null and #strings.startsWith(path, '/guides')} ? 'on'">Guides</a>
+      <a href="/visit" th:classappend="${path == '/visit'} ? 'on'">Contact</a>
+      <span class="who">
+        <a class="btn small line" href="/login" th:unless="${me}">Sign in</a>
+        <a class="btn small" href="/my" th:if="${me != null and (me.role == 'member' or me.role == 'crew' or me.role == 'co-owner')}">My account<b th:if="${unread != null and unread > 0}" th:text="${unread}"></b></a>
+        <a class="btn small" href="/office" th:if="${me != null and (me.role == 'office' or me.role == 'master' or me.role == 'display')}">Harbour office</a>
+      </span>
+    </nav>
+  </div>
+</header>
+<div class="wrap shell" th:if="${section != ''}">
+  <nav class="side" aria-label="Account" th:unless="${embed}">
+    <p class="side-name" th:if="${me}"><strong th:text="${me.first_name + ' ' + me.last_name}"></strong><span th:text="${me.member_no}"></span></p>
+    <th:block th:if="${section == 'my'}">
+      <a th:each="l : ${ {'/my|Overview','/my/bookings|Bookings','/my/boat|My boat','/my/messages|Messages','/my/passes|Guest passes','/my/crew|Crew','/my/profile|Profile'} }" th:with="p=${#strings.arraySplit(l,'|')}" th:href="${p[0]}" th:text="${p[1]}" th:classappend="${path == p[0]} ? 'on'"></a>
+    </th:block>
+    <th:block th:if="${section == 'office' and me != null}">
+      <a href="/office" th:unless="${me.role == 'display'}" th:classappend="${path == '/office'} ? 'on'">Overview</a>
+      <a href="/office/board" th:classappend="${path == '/office/board'} ? 'on'">Arrivals board</a>
+      <th:block th:unless="${me.role == 'display'}">
+        <a href="/office/bookings" th:classappend="${path == '/office/bookings'} ? 'on'">Bookings</a>
+        <a href="/office/incidents" th:classappend="${path == '/office/incidents'} ? 'on'">Incidents</a>
+      </th:block>
+      <th:block th:if="${me.role == 'master'}">
+        <a href="/office/enquiries" th:classappend="${path == '/office/enquiries'} ? 'on'">Enquiries</a>
+        <a href="/office/members" th:classappend="${path == '/office/members'} ? 'on'">Members</a>
+      </th:block>
+    </th:block>
+    <form method="post" action="/logout"><input type="hidden" name="form_token" th:value="${formToken}"><button class="linkish" type="submit">Sign out</button></form>
+  </nav>
+  <div id="content" class="work"><p class="flash" th:if="${flash}" th:classappend="${flashKind}" th:text="${flash}" role="status"></p><th:block th:replace="${body}"></th:block></div>
+</div>
+<div id="content" th:if="${section == ''}"><p class="flash wrap" th:if="${flash}" th:classappend="${flashKind}" th:text="${flash}" role="status"></p><th:block th:replace="${body}"></th:block></div>
+<footer th:unless="${embed}">
+  <div class="wrap foot">
+    <div><strong>Saltmere Marina</strong><p>North Quay, Saltmere<br>01632 960 100<br>VHF channel 80</p></div>
+    <div><strong>Office hours</strong><p>Every day, 08:00 to 18:00<br>Radio watch 06:00 to 22:00</p></div>
+    <div><strong>Useful pages</strong><p><a href="/guides/arriving-by-sea">Arriving by sea</a><br><a href="/tides">This week's tides</a><br><a href="/visit">Contact the office</a></p></div>
+  </div>
+</footer>
+<script src="/assets/jquery.min.js"></script>
+<script src="/assets/portal.js"></script>
+</body>
+</html>

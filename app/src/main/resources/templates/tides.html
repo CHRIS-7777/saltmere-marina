@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Tides', '', ~{::main})}">
+<main>
+<section class="wrap intro"><h1>Tides this week</h1><p>Predictions for planning only. Check the weather and the barometer before you rely on them.</p></section>
+<section class="wrap split">
+  <div>
+    <form method="get" action="/tides" class="inline"><label>Station<select name="station"><option value="saltmere" th:selected="${station == 'saltmere'}">Saltmere Harbour</option><option value="harrow-point" th:selected="${station == 'harrow-point'}">Harrow Point</option><option value="eastry-bar" th:selected="${station == 'eastry-bar'}">Eastry Bar</option></select></label><button class="btn" type="submit">Show tides</button>
+    <span class="units"><a href="/prefs?units=metric&amp;next=/tides" th:classappend="${units == 'metric'} ? 'on'">Metres</a><a href="/prefs?units=imperial&amp;next=/tides" th:classappend="${units == 'imperial'} ? 'on'">Feet</a></span></form>
+    <p class="quiet">We remember your station for next time.</p>
+    <svg class="curve" viewBox="0 0 960 200" preserveAspectRatio="none" role="img" aria-label="Height of tide through the day"><path class="fill" th:attr="d=${curve + 'L960 200L0 200Z'}"/><path class="line" th:attr="d=${curve}"/><line class="now" th:attr="x1=${nowX},x2=${nowX}" y1="0" y2="200"/></svg><div class="hours" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    <div class="scroll"><table><thead><tr><th>Day</th><th colspan="4">High and low water</th></tr></thead><tbody><tr th:each="d : ${days}"><th scope="row" th:text="${#temporals.format(d.date,'EEE d MMM')}"></th><td th:each="t : ${d.turns}"><span class="tt" th:classappend="${t.type}" th:text="${t.type}"></span> <strong th:text="${t.time}"></strong> <span th:text="${units == 'imperial'} ? ${#numbers.formatDecimal(t.metres * 3.281, 1, 1) + ' ft'} : ${t.metres + ' m'}"></span></td></tr></tbody></table></div>
+  </div>
+  <aside class="note"><h2>Station notes</h2><p class="pre" th:if="${notes}" th:text="${notes}"></p><p th:unless="${notes}">We don't hold notes for this station.</p></aside>
+</section>
+</main>
+</html>

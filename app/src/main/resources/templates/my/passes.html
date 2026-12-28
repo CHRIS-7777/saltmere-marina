@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Guest passes', 'my', ~{::main})}">
+<main>
+<h1>Guest passes</h1><form method="post" action="/my/passes" class="stack card"><input type="hidden" name="form_token" th:value="${formToken}"><div class="two"><label>Guest's name<input name="guest" required maxlength="80"></label><label>Vehicle (optional)<input name="vehicle" maxlength="20"></label></div><label>Date<input type="date" name="valid_on" required th:min="${today}" th:value="${today}"></label><button class="btn" type="submit">Create pass</button></form>
+<p th:if="${#lists.isEmpty(passes)}">You haven't created any passes yet.</p>
+<ul class="rows"><li th:each="p : ${passes}"><time th:text="${#dates.format(p.valid_on,'d MMM')}"></time><div><strong th:text="${p.guest}"></strong><p th:text="${p.ref}"></p></div><span><a th:href="${'/passes/' + p.token}">Open pass</a> <button class="linkish" type="button" th:attr="data-copy=${'/passes/' + p.token}">Copy link</button></span></li></ul>
+</main>
+</html>

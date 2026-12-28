@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Events', '', ~{::main})}">
+<main>
+<section class="wrap intro"><h1>Events</h1><p>Races, courses and suppers. Most are free for berth holders.</p>
+<form method="get" action="/events" class="inline"><label>Type or title<th:block th:utext="${tagField}"></th:block></label><label>Month<select name="month"><option value="">Any month</option><option th:each="o : ${months}" th:value="${o.value}" th:text="${o.label}" th:selected="${o.value == month}"></option></select></label><button class="btn" type="submit">Filter events</button></form></section>
+<section class="wrap"><p th:if="${#lists.isEmpty(events)}">No events match. Try another month or clear the search.</p>
+<ul class="rows"><li th:each="e : ${events}"><time th:text="${#dates.format(e.starts_on,'d MMM')}"></time><div><strong th:text="${e.title}"></strong><p th:text="${e.body}"></p></div><span class="quiet" th:text="${e.place + ', ' + e.starts_at}"></span></li></ul></section>
+</main>
+</html>

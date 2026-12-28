@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Crew', 'my', ~{::main})}">
+<main>
+<h1>Crew</h1><p>Invite people who sail with you. They get their own account and can book berths and passes.</p>
+<form method="post" action="/my/crew" class="stack card"><input type="hidden" name="form_token" th:value="${formToken}"><div class="two"><label>Name<input name="name" required maxlength="80"></label><label>Email<input name="email" type="email" required maxlength="120"></label></div><label>They join as<select name="role"><option value="crew">Crew</option><option value="co-owner">Co-owner</option></select></label><button class="btn" type="submit">Create invitation</button></form>
+<ul class="rows"><li th:each="i : ${invites}"><div><strong th:text="${i.name}"></strong><p th:text="${i.email + ', ' + i.role}"></p></div><span class="tag" th:if="${i.used == 1}">Joined</span><span th:if="${i.used == 0}"><a th:href="${'/register?invite=' + i.token}">Invitation</a> <button class="linkish" type="button" th:attr="data-copy=${'/register?invite=' + i.token}">Copy link</button></span></li></ul>
+</main>
+</html>

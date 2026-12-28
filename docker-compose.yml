@@ -1,0 +1,59 @@
+name: saltmere-marina
+
+services:
+  db:
+    image: mariadb:10.11
+    container_name: saltmere-db
+    restart: unless-stopped
+    command: --innodb-buffer-pool-size=64M --performance-schema=OFF --max-connections=40
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-r8-Keelson-root-51}
+      MARIADB_DATABASE: saltmere
+      TZ: UTC
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - saltmere-data:/var/lib/mysql
+    networks: [saltmere-net]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  web:
+    build: .
+    image: saltmere-portal:4.6.2
+    container_name: saltmere-web
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      TZ: UTC
+      DB_HOST: db
+      DB_NAME: saltmere
+      DB_USER: saltmere_app
+      DB_PASSWORD: Halyard-Cleat-7731
+      GATE_CONTROLLER_URL: http://127.0.0.1:9100
+      GATE_CONTROLLER_TOKEN: gc_live_7Qm2vXw19LtR
+      CARD_TERMINAL_KEY: ctk_live_f81Bz0Yp4sWn6Ke
+      SMTP_PASSWORD: Mailroom-Buoy-20
+      BACKUP_PASSPHRASE: ebb-and-flow-1987
+    extra_hosts:
+      - "cam-north:127.0.0.1"
+      - "cam-slipway:127.0.0.1"
+      - "cam-fuel:127.0.0.1"
+      - "cam-gate:192.0.2.40"
+    ports:
+      - "${APP_PORT:-8110}:8080"
+    networks: [saltmere-net]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 640m
+    pids_limit: 300
+
+volumes:
+  saltmere-data:
+    name: saltmere-data
+
+networks:
+  saltmere-net:
+    name: saltmere-net
